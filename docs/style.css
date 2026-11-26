@@ -97,13 +97,15 @@ a.logo:hover { text-decoration: none; }
 
 .btn:hover { transform: translateY(-1px); text-decoration: none; }
 
+/* --accent-dim, not --accent: white on --accent is 3.3:1, under the 4.5:1
+   that button text needs; on --accent-dim it is 4.9:1. */
 .btn-primary {
-    background: var(--accent);
+    background: var(--accent-dim);
     color: #fff;
     box-shadow: 0 4px 24px rgba(140, 122, 255, 0.3);
 }
 .btn-primary:hover {
-    background: var(--accent-glow);
+    background: #5e4fd6;
     box-shadow: 0 6px 32px rgba(140, 122, 255, 0.45);
 }
 
@@ -270,7 +272,8 @@ footer {
     color: var(--text-muted);
 }
 
-.footer-links { display: flex; gap: 20px; }
+/* Wraps: five links don't fit on one line on a phone. */
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer-links a { color: var(--text-muted); }
 .footer-links a:hover { color: #fff; }
 
@@ -355,6 +358,30 @@ footer {
     padding: 2px 6px;
     border-radius: 4px;
 }
+
+/* --- Android beta page --- */
+/* The two steps come first, since joining is what the page is for: a number
+   beside each step, and the step's link as a button under its text. */
+.policy .lead { font-size: 17px; margin: 12px 0 12px; }
+.policy .join-steps { list-style: none; margin: 32px 0 0; }
+.join-steps > li { display: grid; grid-template-columns: 36px 1fr; gap: 16px; margin-bottom: 28px; }
+.join-steps .step-num { margin: 0; }
+.policy .join-steps h2 { border-top: none; margin: 4px 0 6px; padding-top: 0; font-size: 19px; }
+.join-steps .btn { margin-top: 4px; padding: 10px 22px; font-size: 15px; }
+/* The one thing testers are asked to do after joining, so it sits in a box
+   (surface and border, like the privacy page's contents box). */
+.policy .note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 22px 8px;
+    margin: 8px 0 0;
+}
+.policy .note h2 { border-top: none; margin: 0 0 8px; padding-top: 0; font-size: 19px; }
+/* No lone last words on narrow screens. */
+.policy h1, .policy h2 { text-wrap: balance; }
+.policy p, .policy li { text-wrap: pretty; }
+.nowrap { white-space: nowrap; }
 
 @media (max-width: 600px) {
     .policy { padding: 40px 20px 56px; }
